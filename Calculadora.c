@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <locale.h>
+#include <windows.h>
 #include <time.h>
 
 // Criando o modelo da array
@@ -33,17 +33,14 @@ int RegialLength = sizeof(AllRegiao) / sizeof(AllRegiao[0]);
 // Função para calcular o frete
 float calcularFrete(int Cod_Regiao, int peso){
     // Verificando se o código da região é inferior ao tamanho da array e verificando se ele é menor que 0
-    if (Cod_Regiao < 1 || Cod_Regiao > RegialLength)
-    {
-        printf("Não existe essa região.");
+    if (Cod_Regiao < 1 || Cod_Regiao > RegialLength){
         return -1;
     };
     // Ajustando, pois será 1 a 4.
     int index = Cod_Regiao - 1;
 
     // Se for maior que 2 soma o frete padrão + o adicional
-    if (peso > 2)
-    {
+    if (peso > 2){
         return AllRegiao[index].freteP + AllRegiao[index].freteAdicional;
     };
     // Se for menor ou igual a 2 ele retorna o frete padrão
@@ -56,8 +53,7 @@ void ExibirResumo(DataResumo Resumo){
     float ValorTotal = Resumo.valorProdut + Frete;
 
     // Verificando se existe erro;
-    if (Frete == -1)
-    {
+    if (Frete == -1){
         printf("Essa região não existe.");
         return;
     };
@@ -110,17 +106,18 @@ void ExibirResumo(DataResumo Resumo){
 // Função principal
 void main(){
 
-    // Liberando a pontuação
-    setlocale(LC_ALL, "Portuguese");
+    // liberando os acentos no terminal
+    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8);
 
     // Mensagem inicial
     printf("==================================================\n");
-    printf(" Olá! Seja bem-vindo.\n");
+    printf("Olá! Seja bem-vindo.\n");
     printf("==================================================\n");
-    printf(" Este sistema foi criado para a matéria:\n");
-    printf(" Bases de Programação\n\n");
-    printf(" Professor: Kilmer Boente\n");
-    printf(" Alunos: Gabriel Gomes, Bruno, Nicolas, Rafael e Matheus\n");
+    printf("Este sistema foi criado para a matéria: Bases de Programação\n");
+    printf("==================================================\n");
+    printf("Professor: Kilmer Pereira Boente\n");
+    printf("Alunos: Gabriel Gomes, Bruno, Nichollas, Rafael e Matheus\n");
     printf("==================================================\n");
 
     // Libera o sistema ao clicar em qualquer tecla
